@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio com muito amor</title>
+  <meta name="description" content="Um cardápio para folhear e escolher a janta.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2a1910">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&family=Sorts+Mill+Goudy:ital@0;1&display=swap">
+  <link rel="preload" as="image" href="texturas/couro.jpg">
+  <link rel="preload" as="image" href="imagens/capa.png">
+  <link rel="stylesheet" href="css/mesa.css">
+  <link rel="stylesheet" href="css/livro.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-estado="carregando">
+  <main class="mesa">
+    <div class="palco" id="palco"></div>
+    <p class="convite" id="convite">Toque na capa para abrir</p>
+    <p class="convite dica">Toque ou arraste para virar.</p>
+    <p class="so-leitor" id="aviso" role="status"></p>
+    <noscript><p class="convite">Ative o JavaScript para abrir o livro.</p></noscript>
+  </main>
+  <div class="medidor" id="medidor" aria-hidden="true"></div>
+</body>
+</html>

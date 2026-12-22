@@ -1,0 +1,101 @@
+/* O objeto livro: capa, miolo, folhas em movimento */
+.palco {
+  position: relative; align-self: center;
+  width: 100%; height: calc(var(--pa) + 62px); min-height: calc(var(--pa) + 62px);
+  perspective: 2600px; perspective-origin: 50% 42%;
+  touch-action: pan-y pinch-zoom;
+}
+body[data-estado="carregando"] .palco, body[data-estado="erro"] .palco { visibility: hidden; }
+
+.livro {
+  position: absolute; left: calc(50% - var(--pl)); top: 24px;
+  width: calc(var(--pl) * 2); height: var(--pa);
+  transform-style: preserve-3d;
+}
+.livro > *, .capa > *, .bloco > *, .contracapa > * { position: absolute; }
+
+.sombra {
+  inset: 0; transform-origin: 100% 50%; pointer-events: none;
+}
+.sombra::before {
+  content: ""; position: absolute; inset: 1.4% -3% -4.4% 0; border-radius: 8px;
+  background: rgba(10, 4, 1, .78); filter: blur(16px);
+}
+
+.contracapa, .capa { left: var(--pl); top: -9px; width: calc(var(--pl) + 9px); height: calc(var(--pa) + 18px); transform-style: preserve-3d; }
+.contracapa { background: url(../texturas/couro.jpg) 0 0 / 420px; border-radius: 2px 6px 6px 2px; transform: translateZ(-3px); }
+.capa { transform-origin: 0 50%; z-index: 1; }
+
+.capa-frente, .capa-verso { inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px 7px 7px 3px; overflow: hidden; }
+.capa-frente { display: block; background: url(../texturas/couro.jpg) 0 0 / 420px; color: var(--ouro); --fundo: #451518; touch-action: manipulation; }
+.capa-frente:disabled { cursor: default; }
+/* Vinco da lombada, brilho da janela e arestas gastas */
+.capa-frente::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,205,170,.13) 1.6%, rgba(0,0,0,.05) 3.6%, rgba(0,0,0,.5) 5.4%, rgba(0,0,0,.36) 6%, rgba(255,205,170,.14) 7.4%, transparent 9.5%),
+    radial-gradient(75% 60% at 30% 16%, rgba(255, 208, 160, .24), transparent 72%),
+    linear-gradient(145deg, transparent 45%, rgba(12, 2, 2, .46));
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 150, .10), inset 0 1.5px 1px rgba(255, 205, 170, .24), inset -3px -3px 6px rgba(0, 0, 0, .45), inset 0 0 34px rgba(18, 3, 4, .55);
+  border-radius: inherit;
+}
+.capa-frente::after, .capa-verso::after { content: ""; position: absolute; inset: 0; background: #140605; opacity: var(--luz, 0); }
+.capa-frente:focus-visible { outline: 2px solid var(--ouro); outline-offset: -8px; }
+.douracao { position: absolute; left: 7%; top: 0; width: 93%; height: 100%; filter: drop-shadow(0 -.8px 0 rgba(10, 0, 0, .75)) drop-shadow(0 .8px 0 rgba(255, 190, 150, .16)); }
+
+.capa-verso { transform: rotateY(180deg); background: url(../texturas/couro.jpg) 0 0 / 420px; }
+.capa-verso::before { content: ""; position: absolute; inset: 12px 0 12px 12px; background: linear-gradient(90deg, transparent 80%, rgba(20,8,4,.45)), url(../texturas/guarda.jpg) center / cover; box-shadow: 0 0 2px rgba(0,0,0,.6); }
+
+/* Espessura dos papelões da capa */
+.borda-dir { left: 100%; top: 4px; bottom: 4px; width: 6px; background: #3b1113; transform-origin: 0 50%; transform: rotateY(90deg); }
+.borda-pe { top: 100%; left: 2px; right: 4px; height: 6px; background: linear-gradient(90deg, #4c181a, #2c0b0d); transform-origin: 50% 0; transform: rotateX(-90deg); }
+
+/* Corte das páginas */
+.bloco { left: var(--pl); top: 0; width: var(--pl); height: 100%; transform-style: preserve-3d; }
+.corte-dir { left: 100%; top: 0; width: var(--esp); height: 100%; transform-origin: 0 50%; transform: translateZ(var(--esp)) rotateY(90deg);
+  background: linear-gradient(90deg, rgba(50,25,10,.55), transparent 18% 74%, rgba(40,18,6,.6)), repeating-linear-gradient(90deg, #d9c49c 0 1px, #b99d70 1px 2px, #e2d0ab 2px 3.5px); }
+.corte-pe { left: 0; top: 100%; width: 100%; height: var(--esp); transform-origin: 50% 0; transform: translateZ(var(--esp)) rotateX(-90deg);
+  background: linear-gradient(rgba(50,25,10,.6), transparent 20% 70%, rgba(40,18,6,.65)), repeating-linear-gradient(#cbb489 0 1px, #a78a5e 1px 2px, #d6c299 2px 3.5px); }
+
+/* Marca-página */
+.fita { left: calc(var(--pl) * 1.83); top: calc(100% - 12px); width: 48px; height: 48px; margin-left: -24px; transform: translateZ(-1px); }
+.fita::before { content: ""; position: absolute; left: 17px; top: 0; width: 14px; height: 46px; background: linear-gradient(90deg, #4d1417, #7d2a2c 40%, #561a1c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+
+.lado { top: 0; width: var(--pl); height: 100%; }
+.lado.esquerdo { left: 0; }
+.lado.direito { left: var(--pl); }
+.palco:not([data-estado="aberto"]) .lado.esquerdo { visibility: hidden; }
+/* Livro aberto e parado no celular: couro e páginas numa camada só, sem 3D */
+.plano .livro { transform-style: flat; }
+.plano .contracapa, .plano .lado { transform: none !important; }
+.plano .contracapa { left: -9px; width: calc(var(--pl) * 2 + 18px); border-radius: 6px; }
+.plano .capa, .plano .bloco, .plano .folhas, .plano .contracapa > i { display: none; }
+.plano .fita { transform: none; z-index: -1; }
+.plano .sombra { transform: none !important; z-index: -2; }
+/* Pilha de folhas já lidas e por ler */
+.lado::before {
+  content: ""; position: absolute; top: 2px; bottom: -3px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #e0cda6 0 1px, #b0946a 1px 2px); box-shadow: 0 2px 4px rgba(20, 8, 2, .5);
+}
+.lado.direito::before { left: 0; right: calc(-2px - (1 - var(--lido, 0)) * 5px); }
+.lado.esquerdo::before { right: 0; left: calc(-2px - var(--lido, 0) * 5px); }
+[data-estado="fechado"] .lado::before, [data-estado="abrindo"] .lado::before, [data-estado="fechando"] .lado::before { display: none; }
+
+.projetada { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.direito > .projetada { background: linear-gradient(90deg, rgba(40, 20, 8, .5), rgba(40, 20, 8, .12) 60%, transparent); }
+.esquerdo > .projetada { background: linear-gradient(270deg, rgba(40, 20, 8, .5), rgba(40, 20, 8, .12) 60%, transparent); }
+
+.folhas { left: var(--pl); top: 0; width: 0; height: 100%; transform-style: preserve-3d; pointer-events: none; }
+.folha { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tira { position: absolute; top: 0; height: var(--pa); transform-style: preserve-3d; transform-origin: 0 50%; will-change: transform; }
+.face { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--papel); }
+.face.verso { transform: rotateY(180deg); }
+.face .pagina { position: absolute; top: 0; }
+.tom { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.tom.ini { background: linear-gradient(90deg, #2c1609, rgba(44, 22, 9, 0)); }
+.tom.fim { background: linear-gradient(270deg, #2c1609, rgba(44, 22, 9, 0)); }
+/* As folhas em movimento têm gradiente de lombada próprio de cada lado */
+.face.verso .pagina, .lado.esquerdo .pagina { --lombada: 270deg; }
+
+.palco { user-select: none; -webkit-user-select: none; }
+[data-zona="1"] .direito, [data-zona="-1"] .esquerdo { cursor: pointer; }

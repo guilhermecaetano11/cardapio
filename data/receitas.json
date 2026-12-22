@@ -1,0 +1,61 @@
+{
+  "categorias": ["Entradas", "Massas", "Carnes", "Peixes", "Lanches", "Acompanhamentos", "Sobremesas"],
+  "receitas": [
+    {
+      "id": "carbonara",
+      "nome": "Carbonara",
+      "categoria": "Massas",
+      "descricao": "Espaguete envolto em um creme de gemas e queijo, com cubinhos de bacon dourados e pimenta-do-reino.",
+      "imagem": "imagens/carbonara.png"
+    },
+    {
+      "id": "macarrao-com-camarao",
+      "nome": "Macarrão cremoso com camarão",
+      "categoria": "Massas",
+      "descricao": "Massa envolta em um molho cremoso e delicado, com camarões dourados e um toque de salsinha.",
+      "imagem": "imagens/macarrao-com-camarao.png"
+    },
+    {
+      "id": "macarrao-ao-molho-rose",
+      "nome": "Macarrão ao molho rosê",
+      "categoria": "Massas",
+      "descricao": "Molho de tomatinho cereja e creme de ricota (receita que eu inventei!) com carne de frango e queijo.",
+      "imagem": "imagens/macarrao-ao-molho-rose.png"
+    },
+    {
+      "id": "macarrao-com-file-mignon",
+      "nome": "Macarrão com filé mignon",
+      "categoria": "Massas",
+      "descricao": "Carne molinha com molho básico de sabor da carne (perfeito com um vinho!).",
+      "imagem": "imagens/macarrao-com-file-mignon.png"
+    },
+    {
+      "id": "yakisoba",
+      "nome": "Yakisoba",
+      "categoria": "Massas",
+      "descricao": "Macarrão oriental salteado com carne, brócolis e cenoura em molho shoyu.",
+      "imagem": "imagens/yakisoba.png"
+    },
+    {
+      "id": "panquecas",
+      "nome": "Panquecas",
+      "categoria": "Massas",
+      "descricao": "Panquecas recheadas com carne moída, cobertas com molho de tomate e queijo ralado.",
+      "imagem": "imagens/panquecas.png"
+    },
+    {
+      "id": "strogonoff",
+      "nome": "Strogonoff",
+      "categoria": "Carnes",
+      "descricao": "Carne macia e cogumelos em molho cremoso, com arroz branco e batata palha.",
+      "imagem": "imagens/strogonoff.png"
+    },
+    {
+      "id": "noite-de-hamburguer",
+      "nome": "Noite de hambúrguer!",
+      "categoria": "Lanches",
+      "descricao": "A gente vai no mercado e compra coisinhas que achar bom colocar pra fazer.",
+      "imagem": "imagens/noite-de-hamburguer.png"
+    }
+  ]
+}

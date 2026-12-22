@@ -1,0 +1,61 @@
+/* Diagramação impressa. Todas as medidas partem de --corpo. */
+.pagina {
+  position: relative; width: var(--pl); height: var(--pa); overflow: hidden;
+  font: 400 var(--corpo)/1.42 var(--texto); color: var(--tinta);
+  background: var(--papel) url(../texturas/papel.jpg) 0 0 / 640px; --fundo: #f1e6cf;
+  --lombada: 90deg;
+  --margens: linear-gradient(rgba(150, 104, 52, .15), transparent 7% 93%, rgba(150, 104, 52, .17)), linear-gradient(90deg, rgba(150, 104, 52, .13), transparent 8% 92%, rgba(150, 104, 52, .13));
+}
+/* Curva do papel na lombada e bordas amareladas */
+.pagina::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--lombada), rgba(66, 36, 14, .44), rgba(80, 46, 20, .17) 4%, rgba(90, 56, 28, .05) 11%, rgba(255, 250, 235, .22) 22%, transparent 45%), var(--margens);
+}
+.simples .pagina::before { background: linear-gradient(var(--lombada), rgba(66, 36, 14, .34), rgba(80, 46, 20, .1) 3%, transparent 9%), var(--margens); }
+
+.corpo { position: absolute; inset: 7.6% 11.5% 8.6%; display: flow-root; }
+.simples .corpo { inset: 5.5% 8% 8%; }
+.pagina h1, .pagina h2, .pagina h3, .pagina p { margin: 0; font-weight: 400; }
+.pagina h2, .pagina h3 { font-family: var(--titulo); color: var(--vinho); text-wrap: balance; }
+.folio { position: absolute; bottom: 3.2%; left: 0; right: 0; text-align: center; font: 1em/1 var(--titulo); color: var(--tinta-clara); }
+.simples .folio { bottom: 2.4%; }
+.divisoria { display: block; width: 62%; margin: .9em auto; color: var(--vinho); }
+.vinheta { display: block; width: 34%; margin: 0 auto; color: var(--vinho); }
+.corpo > .vinheta:last-child { margin-top: 2.2em; opacity: .82; }
+
+/* Prato: nome, breve resumo e ilustração. */
+.prato .corpo { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.prato header { width: 100%; color: var(--vinho); }
+.prato h2 { font-size: min(3.78em, var(--tamanho) * 1.3); line-height: 1; padding: .02em 0 .12em; }
+.simples .prato h2 { font-size: var(--tamanho); }
+.arabesco { display: block; width: 88%; margin: 0 auto; }
+.simples .arabesco { width: 100%; }
+.prato p { font-size: 1.06em; line-height: 1.42; max-width: 20em; margin-top: .5em; text-wrap: balance; }
+/* O desenho avança um pouco sobre as margens da página */
+.prato img { width: 118%; min-height: 0; flex: 0 1 auto; object-fit: contain; margin: auto 0; }
+.simples .prato img { width: 113%; }
+
+/* Índice */
+.indice h2 { font-size: 2.5em; line-height: 1; text-align: center; }
+.indice h3 { font-size: 1.24em; font-style: italic; margin: 1em 0 .25em; text-align: left; }
+.corpo > h3:first-child { margin-top: 0; }
+.pagina ul { list-style: none; margin: 0; padding: 0; }
+.indice .divisoria + h3 { margin-top: .3em; }
+.sumario li > div { display: flex; align-items: baseline; gap: .4em; padding: .2em 0; line-height: 1.25; }
+.simples .sumario li > div { padding: .36em 0; }
+.sumario .titulo { max-width: 86%; overflow-wrap: anywhere; }
+.sumario i { flex: 1; min-width: 1em; border-bottom: 1.5px dotted rgba(80, 54, 34, .6); }
+.sumario .pag { font-family: var(--titulo); }
+.pagina :focus-visible { outline-color: var(--vinho); }
+
+/* Folha de rosto, ex-líbris, estampa, final */
+.rosto .corpo, .ex-libris .corpo, .estampa .corpo, .final .corpo { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.rosto h1 { font: 3.1em/1.08 var(--titulo); color: var(--vinho); }
+.rosto .divisoria { margin: 1.8em auto; }
+.rosto p { text-wrap: balance; font-style: italic; font-size: 1.12em; max-width: 15em; }
+.ex-libris p { max-width: 13em; text-wrap: balance; font: italic 1.4em/1.35 var(--titulo); color: var(--tinta-clara); }
+.ex-libris .divisoria { width: 40%; margin-top: 1.4em; }
+.estampa img { width: 88%; }
+.final p { text-wrap: balance; font: italic 1.3em/1.35 var(--titulo); max-width: 13em; margin: 1.4em 0 0 !important; }
+.guarda { background: url(../texturas/guarda.jpg) center / cover; }
+
